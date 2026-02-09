@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Producto - ShopMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="formulario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="contenedor-dashboard">
+        <header class="cabecera-dashboard">
+            <div class="contenido-cabecera">
+                <div class="logo">
+                    <h1>ShopMaster <span>Agregar Producto</span></h1>
+                </div>
+                <a href="index.html" class="boton-volver">
+                    <i class="fas fa-arrow-left"></i> Volver al Dashboard
+                </a>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="contenedor-formulario">
+                <h2 class="titulo-formulario">
+                    <i class="fas fa-plus-circle"></i> Nuevo Producto
+                </h2>
+
+                <form id="formulario-producto">
+                    <div class="grupo-formulario">
+                        <label for="titulo">Nombre del Producto *</label>
+                        <input type="text" id="titulo" placeholder="Ej: iPhone 15 Pro Max" required>
+                    </div>
+
+                    <div class="fila-formulario">
+                        <div class="grupo-formulario">
+                            <label for="precio">Precio ($) *</label>
+                            <input type="number" id="precio" step="0.01" min="0" placeholder="999.99" required>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="stock">Stock *</label>
+                            <input type="number" id="stock" min="0" placeholder="100" required>
+                        </div>
+                    </div>
+
+                    <div class="fila-formulario">
+                        <div class="grupo-formulario">
+                            <label for="categoria">Categoría *</label>
+                            <select id="categoria" required>
+                                <option value="">Seleccionar categoría</option>
+                            </select>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="marca">Marca</label>
+                            <input type="text" id="marca" placeholder="Apple, Samsung, etc.">
+                        </div>
+                    </div>
+
+                    <div class="grupo-formulario">
+                        <label for="descripcion">Descripción *</label>
+                        <textarea id="descripcion" placeholder="Descripción detallada del producto..." required></textarea>
+                    </div>
+
+                    <div class="grupo-formulario">
+                        <label for="imagen">URL de la Imagen</label>
+                        <input type="url" id="imagen" placeholder="https://ejemplo.com/imagen.jpg">
+                        <small class="texto-pequeno">Dejar vacío para usar imagen por defecto</small>
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <a href="index.html" class="boton-volver">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        <button type="submit" class="boton-guardar-verde">
+                            <i class="fas fa-save"></i> Guardar Producto
+                        </button>
+                    </div>
+
+                    <div id="mensaje-exito" class="mensaje-exito"></div>
+                    <div id="mensaje-error" class="mensaje-error"></div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="agregar.js"></script>
+</body>
+</html>

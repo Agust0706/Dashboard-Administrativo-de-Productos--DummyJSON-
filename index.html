@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Productos</title>
+  
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+ 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="contenedor-dashboard">
+      
+        <header class="cabecera-dashboard">
+            <div class="contenido-cabecera">
+                <div class="logo">
+                    <h1>ShopMaster</h1>
+                </div>
+                <div class="controles-cabecera">
+                   
+                    <div class="contenedor-busqueda">
+                        <input type="text" id="buscador" placeholder="Buscar productos...">
+                        <button id="btn-buscar" class="btn-buscar">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <a href="agregar.html" class="boton-nuevo">
+                        <i class="fas fa-plus"></i> Nuevo Producto
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <section class="panel-filtros">
+                <div class="grupo-filtro">
+                    <label for="filtro-categoria"><i class="fas fa-filter"></i> Categoría:</label>
+                    <select id="filtro-categoria">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+
+                <div class="grupo-filtro">
+                    <label for="ordenar-por"><i class="fas fa-sort"></i> Ordenar por:</label>
+                    <select id="ordenar-por">
+                        <option value="">Sin orden</option>
+                        <option value="title_asc">Nombre (A-Z)</option>
+                        <option value="title_desc">Nombre (Z-A)</option>
+                        <option value="price_asc">Precio (Menor a Mayor)</option>
+                        <option value="price_desc">Precio (Mayor a Menor)</option>
+                    </select>
+                </div>
+
+                <button id="btn-limpiar-filtros" class="boton-secundario">
+                    <i class="fas fa-times"></i> Limpiar Filtros
+                </button>
+            </section>
+
+            <section class="seccion-productos">
+                <div class="contenedor-tabla">
+                    <table class="tabla-productos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Foto</th>
+                                <th>Título</th>
+                                <th>Precio</th>
+                                <th>Categoría</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-productos-body">
+                            <tr id="cargando-fila">
+                                <td colspan="7">
+                                    <div class="estado-cargando">
+                                        <div class="spinner"></div>
+                                        <p>Cargando productos...</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="paginacion">
+                    <div class="info-paginacion">
+                        <span id="info-pagina">Página 1 de 1</span>
+                        <span id="info-total">Total: 0 productos</span>
+                    </div>
+                    <div class="controles-paginacion">
+                        <button id="btn-anterior" class="boton-paginacion" disabled>
+                            <i class="fas fa-chevron-left"></i> Anterior
+                        </button>
+                        <div class="numeros-pagina" id="numeros-pagina"></div>
+                        <button id="btn-siguiente" class="boton-paginacion">
+                            Siguiente <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="modal-eliminar" class="modal">
+            <div class="contenido-modal">
+                <div class="cabecera-modal">
+                    <h3><i class="fas fa-trash-alt"></i> Confirmar Eliminación</h3>
+                    <button class="cerrar-modal">&times;</button>
+                </div>
+                <div class="cuerpo-modal">
+                    <p>¿Estás seguro de que quieres eliminar este producto?</p>
+                    <div class="acciones-modal">
+                        <button class="boton-secundario cerrar-modal">Cancelar</button>
+                        <button id="confirmar-eliminar" class="boton-peligro">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
